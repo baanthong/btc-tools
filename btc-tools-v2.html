@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>เครื่องมือช่าง — บ้านทองคอนกรีต</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --gold:#C8952A; --gold2:#E8B84B; --goldbg:#C8952A12; --goldbr:#C8952A30;
+  --bg:#F5F3EE; --bg2:#FFFFFF; --surf:#FFFFFF; --surf2:#EDE9E0;
+  --bdr:#DDD8CC; --bdr2:#C8C2B4;
+  --txt:#1C1A16; --txt2:#6B6355; --txt3:#A89F8E;
+  --grn:#2A6E48; --gnbg:#2A6E4812; --gnbr:#2A6E4830;
+  --red:#B53030; --rdbg:#B5303012; --rdbr:#B5303030;
+  --org:#C06020; --ogbg:#C0602012; --ogbr:#C0602030;
+  --r:8px; --rlg:14px; --rxl:20px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);
+  --sans:'Noto Sans Thai',sans-serif; --mono:'IBM Plex Mono',monospace;
+}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--sans);min-height:100vh;font-size:15px;}
+body{max-width:430px;margin:0 auto;}
+
+/* TOPBAR */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--bdr);padding:11px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;box-shadow:0 1px 6px rgba(0,0,0,.06);}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.brand-name{font-size:13px;font-weight:700;color:var(--txt);line-height:1.2;}
+.brand-sub{font-size:10px;color:var(--txt3);}
+.sync-badge{font-size:10px;padding:4px 10px;border-radius:99px;font-family:var(--mono);border:1px solid var(--bdr2);color:var(--txt3);background:var(--surf2);display:flex;align-items:center;gap:5px;}
+.sync-badge.ok{background:var(--gnbg);border-color:var(--gnbr);color:var(--grn);}
+.sync-badge.err{background:var(--rdbg);border-color:var(--rdbr);color:var(--red);}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;z-index:40;}
+.nb{flex:1;padding:10px 2px 13px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;border-top:2px solid transparent;font-family:var(--sans);font-size:10px;color:var(--txt3);cursor:pointer;transition:color .15s,border-color .15s;}
+.nb.on{color:var(--gold);border-top-color:var(--gold);}
+.nb-icon{font-size:20px;line-height:1;}
+
+/* PAGE */
+.pg{display:none;padding:14px 14px 90px;}
+.pg.on{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;}
+.pt{font-size:19px;font-weight:700;color:var(--txt);}
+.ps{font-size:11px;color:var(--txt3);font-family:var(--mono);margin-top:2px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;}
+.stat{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rlg);padding:14px 12px;box-shadow:var(--sh);}
+.sn{font-size:28px;font-weight:700;font-family:var(--mono);line-height:1;}
+.sl{font-size:11px;color:var(--txt2);margin-top:4px;}
+.sn.gd{color:var(--gold);}
+.sn.gn{color:var(--grn);}
+.sn.rd{color:var(--red);}
+.sn.og{color:var(--org);}
+
+/* CARD */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rlg);padding:14px;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh);transition:border-color .15s;}
+.card:active{border-color:var(--bdr2);}
+.ct{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;}
+.cn{font-size:15px;font-weight:600;color:var(--txt);}
+.cc{font-size:11px;color:var(--txt3);font-family:var(--mono);margin-top:2px;}
+.cm{font-size:12px;color:var(--txt2);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;}
+.cm span{display:flex;align-items:center;gap:3px;}
+.cimg{width:50px;height:50px;border-radius:8px;object-fit:cover;border:1px solid var(--bdr);flex-shrink:0;}
+.cph{width:50px;height:50px;border-radius:8px;background:var(--surf2);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+
+/* BADGE */
+.badge{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600;white-space:nowrap;flex-shrink:0;}
+.b-out{background:var(--rdbg);color:var(--red);border:1px solid var(--rdbr);}
+.b-in{background:var(--gnbg);color:var(--grn);border:1px solid var(--gnbr);}
+.b-gd{background:var(--goldbg);color:var(--gold);border:1px solid var(--goldbr);}
+.b-og{background:var(--ogbg);color:var(--org);border:1px solid var(--ogbr);}
+
+/* FAB */
+.fab{width:42px;height:42px;border-radius:50%;background:var(--gold);border:none;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px var(--goldbr);transition:transform .1s;flex-shrink:0;}
+.fab:active{transform:scale(.93);}
+
+/* SEARCH */
+.srch{position:relative;margin-bottom:10px;}
+.srch input{width:100%;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);padding:10px 12px 10px 36px;color:var(--txt);font-family:var(--sans);font-size:14px;outline:none;}
+.srch input:focus{border-color:var(--gold);}
+.srch-i{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--txt3);pointer-events:none;}
+
+/* CHIPS */
+.chips{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;padding-bottom:2px;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{padding:6px 13px;border-radius:99px;background:var(--surf);border:1px solid var(--bdr);color:var(--txt2);font-size:12px;cursor:pointer;white-space:nowrap;font-family:var(--sans);transition:all .12s;}
+.chip.on{background:var(--goldbg);border-color:var(--goldbr);color:var(--gold);font-weight:600;}
+
+/* STOCK BAR */
+.sbar{height:3px;border-radius:2px;background:var(--bdr);margin-top:8px;overflow:hidden;}
+.sfill{height:100%;border-radius:2px;background:var(--grn);transition:width .4s;}
+.sfill.lo{background:var(--org);}
+.sfill.mt{background:var(--red);}
+
+/* RETIRED TAG */
+.retired-tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--txt3);background:var(--surf2);border:1px solid var(--bdr2);padding:2px 8px;border-radius:99px;margin-top:6px;}
+
+/* OVERLAY */
+.ov{display:none;position:fixed;inset:0;background:rgba(28,26,22,.55);z-index:200;overflow-y:auto;padding:24px 14px 48px;}
+.ov.on{display:block;}
+.sheet{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rxl);padding:22px;max-width:420px;margin:0 auto;box-shadow:0 8px 40px rgba(0,0,0,.14);}
+.sh-t{font-size:17px;font-weight:700;color:var(--txt);margin-bottom:18px;}
+
+/* FORM */
+.fld{margin-bottom:13px;}
+.fld label{display:block;font-size:11px;color:var(--txt2);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.fld input,.fld select,.fld textarea{width:100%;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:10px 12px;color:var(--txt);font-family:var(--sans);font-size:14px;outline:none;}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--gold);background:var(--bg2);}
+.fld select option{background:var(--bg2);}
+.fld textarea{resize:vertical;min-height:68px;}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+
+/* PHOTO */
+.pgrid{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.pthumb{position:relative;width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--bdr);flex-shrink:0;}
+.pthumb img{width:100%;height:100%;object-fit:cover;}
+.pdel{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.6);border:none;color:#fff;border-radius:50%;width:18px;height:18px;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.padd{width:64px;height:64px;border-radius:8px;border:1.5px dashed var(--bdr2);background:var(--surf2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:22px;color:var(--txt3);flex-shrink:0;}
+.padd small{font-size:9px;color:var(--txt3);margin-top:1px;}
+
+/* BTN */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:var(--r);border:none;font-family:var(--sans);font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s,transform .1s;}
+.btn:active{transform:scale(.97);}
+.btn-gd{background:var(--gold);color:#fff;}
+.btn-gh{background:var(--surf2);color:var(--txt);border:1px solid var(--bdr2);}
+.btn-rd{background:var(--rdbg);color:var(--red);border:1px solid var(--rdbr);}
+.btn-gn{background:var(--gnbg);color:var(--grn);border:1px solid var(--gnbr);}
+.btn-sm{padding:8px 14px;font-size:13px;}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;}
+
+/* DETAIL */
+.ds{background:var(--surf2);border-radius:var(--r);padding:14px;margin-bottom:10px;}
+.dl{font-size:10px;color:var(--txt3);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;font-weight:600;}
+.dr{display:flex;justify-content:space-between;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--bdr);gap:8px;}
+.dr:last-child{border:none;}
+.dk{font-size:13px;color:var(--txt2);flex-shrink:0;}
+.dv{font-size:13px;color:var(--txt);font-weight:500;text-align:right;}
+.dphotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;}
+.dphotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;border:1px solid var(--bdr);}
+
+/* DIVIDER */
+.div{height:1px;background:var(--bdr);margin:16px 0;}
+
+/* EMPTY */
+.empty{text-align:center;padding:3rem 1rem;color:var(--txt3);}
+.ei{font-size:40px;margin-bottom:10px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(12px);background:var(--txt);color:#fff;border-radius:99px;padding:10px 20px;font-size:13px;opacity:0;transition:all .25s;pointer-events:none;z-index:500;white-space:nowrap;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* SECTION */
+.sec{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.07em;padding:8px 0 5px;}
+
+/* ACTIVE CARD */
+.act-card{background:var(--surf);border:1px solid var(--bdr);border-left:3px solid var(--red);border-radius:var(--rlg);padding:13px 13px 13px 12px;margin-bottom:8px;cursor:pointer;box-shadow:var(--sh);}
+.act-tool{font-size:14px;font-weight:600;color:var(--txt);}
+.act-who{font-size:12px;color:var(--txt2);margin-top:3px;}
+.act-time{font-size:10px;color:var(--txt3);font-family:var(--mono);margin-top:5px;}
+
+/* GAS STATUS */
+.gas-bar{background:var(--gnbg);border:1px solid var(--gnbr);border-radius:var(--r);padding:10px 14px;margin-bottom:14px;font-size:12px;color:var(--grn);display:none;}
+.gas-bar.show{display:flex;align-items:center;gap:8px;}
+.gas-bar.err{background:var(--rdbg);border-color:var(--rdbr);color:var(--red);}
+.gas-bar.warn{background:var(--ogbg);border-color:var(--ogbr);color:var(--org);}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">🏗️</div>
+    <div>
+      <div class="brand-name">บ้านทองคอนกรีต</div>
+      <div class="brand-sub">ระบบเบิก-คืนเครื่องมือ</div>
+    </div>
+  </div>
+  <div class="sync-badge" id="sbadge"><div class="dot"></div><span id="stxt">ออฟไลน์</span></div>
+</header>
+
+<!-- PAGES -->
+
+<div class="pg on" id="pg-dash">
+  <div id="gas-notify" class="gas-bar"></div>
+  <div class="stats" id="d-stats"></div>
+  <div class="sec">เครื่องมือที่ถูกเบิกออกอยู่</div>
+  <div id="d-active"></div>
+</div>
+
+<div class="pg" id="pg-tools">
+  <div class="ph">
+    <div><div class="pt">เครื่องมือ</div><div class="ps" id="tl-sub">—</div></div>
+    <button class="fab" onclick="oTool()">+</button>
+  </div>
+  <div class="chips">
+    <div class="chip on" data-tf="all" onclick="setTF('all',this)">ทั้งหมด</div>
+    <div class="chip" data-tf="active" onclick="setTF('active',this)">ใช้งานอยู่</div>
+    <div class="chip" data-tf="retired" onclick="setTF('retired',this)">เลิกใช้แล้ว</div>
+  </div>
+  <div class="srch"><span class="srch-i">🔍</span><input id="tl-q" placeholder="ค้นหาเครื่องมือ..." oninput="rTools()"></div>
+  <div id="tl-list"></div>
+</div>
+
+<div class="pg" id="pg-staff">
+  <div class="ph">
+    <div><div class="pt">พนักงาน</div><div class="ps" id="st-sub">—</div></div>
+    <button class="fab" onclick="oStaff()">+</button>
+  </div>
+  <div class="srch"><span class="srch-i">🔍</span><input id="st-q" placeholder="ค้นหาพนักงาน..." oninput="rStaff()"></div>
+  <div id="st-list"></div>
+</div>
+
+<div class="pg" id="pg-co">
+  <div class="ph">
+    <div><div class="pt">รายการเบิก-คืน</div><div class="ps" id="co-sub">—</div></div>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-rd btn-sm" onclick="oCo('out')">📤 เบิก</button>
+      <button class="btn btn-gn btn-sm" onclick="oCo('in')">📥 คืน</button>
+    </div>
+  </div>
+  <div class="chips">
+    <div class="chip on" data-cf="all" onclick="setCF('all',this)">ทั้งหมด</div>
+    <div class="chip" data-cf="out" onclick="setCF('out',this)">เบิก</div>
+    <div class="chip" data-cf="in"  onclick="setCF('in',this)">คืน</div>
+  </div>
+  <div class="srch"><span class="srch-i">🔍</span><input id="co-q" placeholder="ค้นหา..." oninput="rCo()"></div>
+  <div id="co-list"></div>
+</div>
+
+<div class="pg" id="pg-stk">
+  <div class="ph"><div><div class="pt">คลังเครื่องมือ</div><div class="ps">สถานะปัจจุบัน</div></div></div>
+  <div id="stk-list"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nb on" id="nb-dash"  onclick="goPage('dash')"><span class="nb-icon">📊</span>ภาพรวม</button>
+  <button class="nb"    id="nb-tools" onclick="goPage('tools')"><span class="nb-icon">🔧</span>เครื่องมือ</button>
+  <button class="nb"    id="nb-staff" onclick="goPage('staff')"><span class="nb-icon">👷</span>พนักงาน</button>
+  <button class="nb"    id="nb-co"    onclick="goPage('co')"><span class="nb-icon">📋</span>เบิก-คืน</button>
+  <button class="nb"    id="nb-stk"   onclick="goPage('stk')"><span class="nb-icon">📦</span>คลัง</button>
+</nav>
+
+<!-- ═══ MODALS ═══ -->
+
+<!-- TOOL MODAL -->
+<div class="ov" id="m-tool">
+<div class="sheet">
+  <div class="sh-t" id="mt-ttl">เพิ่มเครื่องมือ</div>
+  <div class="fr2">
+    <div class="fld"><label>รหัสเครื่องมือ *</label><input id="t-code" placeholder="เช่น TL-001"></div>
+    <div class="fld"><label>จำนวนทั้งหมด</label><input type="number" id="t-qty" value="1" min="1"></div>
+  </div>
+  <div class="fld"><label>ชื่อเครื่องมือ *</label><input id="t-name" placeholder="เช่น สว่านไฟฟ้า Bosch 13mm"></div>
+  <div class="fr2">
+    <div class="fld"><label>ยี่ห้อ</label><input id="t-brand" placeholder="เช่น Bosch"></div>
+    <div class="fld"><label>รุ่น</label><input id="t-model" placeholder="เช่น GBH 2-26"></div>
+  </div>
+  <div class="fr2">
+    <div class="fld"><label>วันที่ซื้อ</label><input type="date" id="t-bdate"></div>
+    <div class="fld"><label>ราคาที่ซื้อ (฿)</label><input type="number" id="t-price" placeholder="0" min="0"></div>
+  </div>
+  <!-- วันที่เลิกใช้งาน -->
+  <div class="fr2">
+    <div class="fld">
+      <label>วันที่เลิกใช้งาน</label>
+      <input type="date" id="t-rdate" title="ถ้ายังใช้งานอยู่ให้ปล่อยว่างไว้">
+    </div>
+    <div class="fld">
+      <label>สาเหตุที่เลิกใช้</label>
+      <input id="t-rreason" placeholder="เช่น ชำรุด, หมดสภาพ">
+    </div>
+  </div>
+  <div class="fld">
+    <label>รูปถ่าย ณ วันรับของ (1 รูป)</label>
+    <div class="pgrid" id="tp-grid"></div>
+    <input type="file" id="tp-inp" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(this,'tp-grid',tPh,1)">
+  </div>
+  <div class="fld"><label>หมายเหตุ</label><textarea id="t-note" rows="2"></textarea></div>
+  <div class="div"></div>
+  <div class="brow">
+    <button class="btn btn-gh" onclick="cM('m-tool')">ยกเลิก</button>
+    <button class="btn btn-gd" onclick="saveTool()">💾 บันทึก</button>
+  </div>
+</div>
+</div>
+
+<!-- STAFF MODAL -->
+<div class="ov" id="m-staff">
+<div class="sheet">
+  <div class="sh-t" id="ms-ttl">เพิ่มพนักงาน</div>
+  <div class="fld"><label>ชื่อ-สกุล *</label><input id="s-name" placeholder="ชื่อ นามสกุล"></div>
+  <div class="fr2">
+    <div class="fld"><label>ตำแหน่ง</label><input id="s-pos" placeholder="เช่น ช่างไฟฟ้า"></div>
+    <div class="fld"><label>เบอร์โทร</label><input type="tel" id="s-phone" placeholder="08x-xxx-xxxx"></div>
+  </div>
+  <div class="fr2">
+    <div class="fld"><label>วันที่เริ่มงาน</label><input type="date" id="s-sdate"></div>
+    <div class="fld"><label>วันที่ลาออก</label><input type="date" id="s-edate"></div>
+  </div>
+  <div class="fld"><label>หมายเหตุ</label><textarea id="s-note" rows="2"></textarea></div>
+  <div class="div"></div>
+  <div class="brow">
+    <button class="btn btn-gh" onclick="cM('m-staff')">ยกเลิก</button>
+    <button class="btn btn-gd" onclick="saveStaff()">💾 บันทึก</button>
+  </div>
+</div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="ov" id="m-co">
+<div class="sheet">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+    <div class="sh-t" id="mc-ttl" style="margin:0;">บันทึกการเบิก</div>
+    <span id="mc-badge"></span>
+  </div>
+  <div class="fr2">
+    <div class="fld"><label>วันที่</label><input type="date" id="co-date" readonly></div>
+    <div class="fld"><label>เวลา</label><input type="time" id="co-time" readonly></div>
+  </div>
+  <div class="fld"><label>เครื่องมือ *</label><select id="co-tool"><option value="">-- เลือกเครื่องมือ --</option></select></div>
+  <div class="fld"><label>จำนวน</label><input type="number" id="co-qty" value="1" min="1"></div>
+  <div class="fld"><label id="co-l1">ผู้เบิกเครื่องมือ *</label><select id="co-p1"><option value="">-- เลือกพนักงาน --</option></select></div>
+  <div class="fld"><label id="co-l2">ผู้จ่ายเครื่องมือ</label><select id="co-p2"><option value="">-- เลือกพนักงาน --</option></select></div>
+  <div class="fld">
+    <label>รูปถ่าย (ไม่เกิน 5 รูป)</label>
+    <div class="pgrid" id="cop-grid"></div>
+    <input type="file" id="cop-inp" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(this,'cop-grid',coPh,5)">
+  </div>
+  <div class="fld"><label>หมายเหตุ</label><textarea id="co-note" rows="2"></textarea></div>
+  <div class="div"></div>
+  <div class="brow">
+    <button class="btn btn-gh" onclick="cM('m-co')">ยกเลิก</button>
+    <button class="btn btn-gd" id="co-sbtn" onclick="saveCo()">💾 บันทึกการเบิก</button>
+  </div>
+</div>
+</div>
+
+<!-- DETAIL -->
+<div class="ov" id="m-det"><div class="sheet" id="det-body"></div></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════
+//  ⚙️  ตั้งค่า — วาง URL จาก Google Apps Script ที่นี่
+// ══════════════════════════════════════════════════
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwRm_XQCAOHVyNeXP18Lm8y-AAsAh-80a0JWgmApQyX7uXXZHH09fAWLCfHUuJ8V8a-/exec";
+// ══════════════════════════════════════════════════
+
+// ── STATE ──
+let tools=[], staff=[], cos=[];
+let eid={};
+let coType='out';
+let tPh=[], coPh=[];
+let cfilt='all', tfilt='all';
+
+// ── LOCAL STORAGE ──
+const LS = {
+  load(k){ try{ return JSON.parse(localStorage.getItem('btc_'+k)||'[]'); }catch(e){ return []; } },
+  save(k,v){ localStorage.setItem('btc_'+k, JSON.stringify(v)); }
+};
+
+function loadAll(){
+  tools = LS.load('tools');
+  staff = LS.load('staff');
+  cos   = LS.load('cos');
+  cos.sort((a,b)=>(b.ts||'').localeCompare(a.ts||''));
+  rAll();
+  checkGAS();
+}
+
+// ── GAS SYNC ──
+const GAS_CONFIGURED = GAS_URL !== "YOUR_GOOGLE_APPS_SCRIPT_URL";
+
+async function checkGAS(){
+  const bar = document.getElementById('gas-notify');
+  const sb  = document.getElementById('sbadge');
+  const st  = document.getElementById('stxt');
+  if (!GAS_CONFIGURED){
+    bar.className='gas-bar warn show';
+    bar.innerHTML='⚙️ ยังไม่ได้ตั้งค่า GAS_URL — ข้อมูลเก็บในเครื่องนี้เท่านั้น เปิดไฟล์แล้วแก้ไข GAS_URL';
+    return;
+  }
+  try {
+    const r = await fetch(GAS_URL, {method:'GET', mode:'no-cors'});
+    sb.className='sync-badge ok';
+    st.textContent='Google Sheet';
+    bar.style.display='none';
+  } catch(e) {
+    sb.className='sync-badge err';
+    st.textContent='offline';
+    bar.className='gas-bar err show';
+    bar.innerHTML='❌ เชื่อมต่อ Google Sheet ไม่ได้ — ข้อมูลยังบันทึกในเครื่องปกติ';
+  }
+}
+
+async function sendGAS(payload){
+  if (!GAS_CONFIGURED) return;
+  try {
+    await fetch(GAS_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+  } catch(e){ console.warn('GAS send failed', e); }
+}
+
+// ── UTILS ──
+function gid(arr){ return Math.max(0,...arr.map(x=>+(x.id||0)))+1; }
+function nowDT(){ const d=new Date(); return {date:d.toISOString().slice(0,10), time:d.toTimeString().slice(0,5), ts:d.toISOString()}; }
+function fmtN(n){ return Number(n||0).toLocaleString('th-TH'); }
+function isRetired(t){ return !!t.rdate; }
+
+// ── NAV ──
+function goPage(p){
+  document.querySelectorAll('.pg').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(e=>e.classList.remove('on'));
+  document.getElementById('pg-'+p).classList.add('on');
+  document.getElementById('nb-'+p).classList.add('on');
+}
+function rAll(){ rDash(); rTools(); rStaff(); rCo(); rStock(); }
+
+// ── DASHBOARD ──
+function getActive(){
+  return cos.filter(c=>{
+    if(c.type!=='out') return false;
+    const retQ = cos.filter(i=>i.type==='in'&&i.toolId===c.toolId)
+                    .reduce((s,i)=>s+(+i.qty||0),0);
+    return retQ < (+c.qty||1);
+  });
+}
+function getInUse(tool){
+  const id = String(tool.id);
+  const outQ = cos.filter(c=>c.type==='out'&&String(c.toolId)===id).reduce((s,c)=>s+(+c.qty||0),0);
+  const inQ  = cos.filter(c=>c.type==='in' &&String(c.toolId)===id).reduce((s,c)=>s+(+c.qty||0),0);
+  return Math.max(0, outQ-inQ);
+}
+
+function rDash(){
+  const active = getActive();
+  const today  = nowDT().date;
+  const todayCnt = cos.filter(c=>c.date===today).length;
+  const retiredCnt = tools.filter(isRetired).length;
+  document.getElementById('d-stats').innerHTML=`
+    <div class="stat"><div class="sn gd">${tools.filter(t=>!isRetired(t)).length}</div><div class="sl">เครื่องมือใช้งานได้</div></div>
+    <div class="stat"><div class="sn rd">${active.length}</div><div class="sl">กำลังถูกเบิกอยู่</div></div>
+    <div class="stat"><div class="sn og">${retiredCnt}</div><div class="sl">เลิกใช้งานแล้ว</div></div>
+    <div class="stat"><div class="sn gn">${todayCnt}</div><div class="sl">รายการวันนี้</div></div>`;
+  const el=document.getElementById('d-active');
+  if(!active.length){el.innerHTML='<div class="empty"><div class="ei">✅</div>ไม่มีเครื่องมือถูกเบิกอยู่</div>';return;}
+  el.innerHTML=active.map(c=>{
+    const t=tools.find(x=>String(x.id)===String(c.toolId))||{};
+    const p=staff.find(x=>String(x.id)===String(c.p1id))||{};
+    return `<div class="act-card" onclick="viewCo(${c.id})">
+      <div class="act-tool">🔧 ${t.name||c.toolName||'—'}</div>
+      <div class="act-who">👷 ${p.name||c.p1name||'—'} · ${c.qty||1} ชิ้น</div>
+      <div class="act-time">${c.date||''} ${c.time||''}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── TOOLS ──
+function setTF(f,el){
+  tfilt=f;
+  document.querySelectorAll('[data-tf]').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  rTools();
+}
+
+function rTools(){
+  const q=(document.getElementById('tl-q')?.value||'').toLowerCase();
+  let list=tools.filter(t=>(t.name||'').toLowerCase().includes(q)||(t.code||'').toLowerCase().includes(q));
+  if(tfilt==='active')  list=list.filter(t=>!isRetired(t));
+  if(tfilt==='retired') list=list.filter(t=>isRetired(t));
+  document.getElementById('tl-sub').textContent=`— ${tools.length} รายการ (ใช้งานได้ ${tools.filter(t=>!isRetired(t)).length})`;
+  const el=document.getElementById('tl-list');
+  if(!list.length){el.innerHTML='<div class="empty"><div class="ei">🔧</div>ไม่พบเครื่องมือ</div>';return;}
+  el.innerHTML=list.map(t=>{
+    const retired=isRetired(t);
+    const inUse=getInUse(t);
+    const avail=retired?0:(+t.qty||1)-inUse;
+    const total=+t.qty||1;
+    const pct=retired?0:Math.max(0,avail/total)*100;
+    const cls=retired?'mt':pct<=0?'mt':pct<=33?'lo':'';
+    return `<div class="card" onclick="viewTool(${t.id})" style="${retired?'opacity:.65':''}">
+      <div class="ct">
+        <div style="flex:1">
+          <div class="cn">${t.name}</div>
+          <div class="cc">${t.code||''}${t.brand?' · '+t.brand+' '+(t.model||''):''}</div>
+          ${retired?`<div class="retired-tag">🚫 เลิกใช้งาน${t.rdate?' '+t.rdate:''}</div>`:`<div class="sbar"><div class="sfill ${cls}" style="width:${pct}%"></div></div>`}
+        </div>
+        ${t.photoB64?`<img class="cimg" src="${t.photoB64}">`:`<div class="cph">🔧</div>`}
+      </div>
+      <div class="cm">
+        ${retired
+          ? `<span style="color:var(--txt3)">สาเหตุ: ${t.rreason||'ไม่ระบุ'}</span>`
+          : `<span>📦 รวม ${total} · ว่าง <b>${avail}</b></span>${t.price?`<span>฿ ${fmtN(t.price)}</span>`:''}`}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function oTool(id){
+  eid.tool=id||null; tPh=[];
+  document.getElementById('mt-ttl').textContent=id?'แก้ไขเครื่องมือ':'เพิ่มเครื่องมือ';
+  const t=id?tools.find(x=>x.id===id):null;
+  ['code','name','brand','model','rreason'].forEach(k=>document.getElementById('t-'+k).value=t?t[k]||'':'');
+  document.getElementById('t-qty').value  =t?t.qty:1;
+  document.getElementById('t-bdate').value=t?t.bdate||'':'';
+  document.getElementById('t-price').value=t?t.price||'':'';
+  document.getElementById('t-rdate').value=t?t.rdate||'':'';
+  document.getElementById('t-note').value =t?t.note||'':'';
+  if(t?.photoB64) tPh=[{b64:t.photoB64, url:t.photoB64}];
+  rPhGrid('tp-grid',tPh,1,'tp-inp');
+  oM('m-tool');
+}
+
+async function saveTool(){
+  const code=document.getElementById('t-code').value.trim();
+  const name=document.getElementById('t-name').value.trim();
+  if(!code||!name){toast('กรุณาระบุรหัสและชื่อเครื่องมือ');return;}
+  const photoB64 = tPh[0]?.b64 || tPh[0]?.url || (eid.tool?tools.find(x=>x.id===eid.tool)?.photoB64:'')||'';
+  const ex=eid.tool?tools.find(x=>x.id===eid.tool):null;
+  const obj={
+    ...(ex||{}),
+    id: ex?.id||gid(tools),
+    code, name,
+    brand:   document.getElementById('t-brand').value,
+    model:   document.getElementById('t-model').value,
+    qty:     +document.getElementById('t-qty').value||1,
+    bdate:   document.getElementById('t-bdate').value,
+    price:   +document.getElementById('t-price').value||0,
+    rdate:   document.getElementById('t-rdate').value,   // วันที่เลิกใช้
+    rreason: document.getElementById('t-rreason').value, // สาเหตุเลิกใช้
+    note:    document.getElementById('t-note').value,
+    photoB64
+  };
+  if(eid.tool){ const i=tools.findIndex(x=>x.id===eid.tool); tools[i]=obj; }
+  else tools.push(obj);
+  LS.save('tools',tools);
+  sendGAS({type:'tool', ...obj, photoB64:'(รูปภาพ)'}); // ไม่ส่งรูปไป GAS เพราะใหญ่เกิน
+  cM('m-tool'); rAll(); toast('บันทึกเครื่องมือแล้ว ✓');
+}
+
+function viewTool(id){
+  const t=tools.find(x=>x.id===id); if(!t) return;
+  const retired=isRetired(t);
+  const inUse=getInUse(t), avail=(+t.qty||1)-inUse;
+  document.getElementById('det-body').innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+      <div style="font-size:17px;font-weight:700;flex:1;padding-right:8px;">${t.name}</div>
+      <span class="badge ${retired?'b-og':'b-gd'}">${retired?'🚫 เลิกใช้':'✅ ใช้งาน'}</span>
+    </div>
+    ${t.photoB64?`<img src="${t.photoB64}" style="width:100%;border-radius:var(--r);margin-bottom:12px;max-height:220px;object-fit:cover;">`:''}
+    <div class="ds">
+      <div class="dl">รายละเอียดเครื่องมือ</div>
+      <div class="dr"><span class="dk">รหัส</span><span class="dv" style="font-family:var(--mono)">${t.code}</span></div>
+      ${t.brand?`<div class="dr"><span class="dk">ยี่ห้อ / รุ่น</span><span class="dv">${t.brand} ${t.model||''}</span></div>`:''}
+      <div class="dr"><span class="dk">จำนวนทั้งหมด</span><span class="dv">${t.qty||1} ชิ้น</span></div>
+      ${!retired?`
+      <div class="dr"><span class="dk">เบิกออกอยู่</span><span class="dv" style="color:var(--red)">${inUse} ชิ้น</span></div>
+      <div class="dr"><span class="dk">ว่างในคลัง</span><span class="dv" style="color:var(--grn)">${avail} ชิ้น</span></div>`:''}
+      ${t.bdate?`<div class="dr"><span class="dk">วันที่ซื้อ</span><span class="dv">${t.bdate}</span></div>`:''}
+      ${t.price?`<div class="dr"><span class="dk">ราคา</span><span class="dv">${fmtN(t.price)} บาท</span></div>`:''}
+      ${t.rdate?`<div class="dr"><span class="dk">วันที่เลิกใช้</span><span class="dv" style="color:var(--org)">${t.rdate}</span></div>`:''}
+      ${t.rreason?`<div class="dr"><span class="dk">สาเหตุ</span><span class="dv">${t.rreason}</span></div>`:''}
+      ${t.note?`<div class="dr"><span class="dk">หมายเหตุ</span><span class="dv">${t.note}</span></div>`:''}
+    </div>
+    <div class="brow">
+      <button class="btn btn-gh btn-sm" onclick="cM('m-det')">ปิด</button>
+      <button class="btn btn-gh btn-sm" onclick="cM('m-det');oTool(${id})">✏️ แก้ไข</button>
+      <button class="btn btn-rd btn-sm" onclick="delR('tools',${id})">ลบ</button>
+    </div>`;
+  oM('m-det');
+}
+
+// ── STAFF ──
+function rStaff(){
+  const q=(document.getElementById('st-q')?.value||'').toLowerCase();
+  const list=staff.filter(s=>(s.name||'').toLowerCase().includes(q)||(s.pos||'').toLowerCase().includes(q));
+  document.getElementById('st-sub').textContent=`— ${staff.length} คน`;
+  const el=document.getElementById('st-list');
+  if(!list.length){el.innerHTML='<div class="empty"><div class="ei">👷</div>ไม่พบพนักงาน</div>';return;}
+  el.innerHTML=list.map(s=>{
+    const active=!s.edate;
+    const cnt=cos.filter(c=>String(c.p1id)===String(s.id)).length;
+    return `<div class="card" onclick="viewStaff(${s.id})">
+      <div class="ct">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--surf2);border:1px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👷</div>
+          <div><div class="cn">${s.name}</div><div class="cc">${s.pos||'—'}</div></div>
+        </div>
+        <span class="badge ${active?'b-in':'b-og'}">${active?'ปัจจุบัน':'ลาออก'}</span>
+      </div>
+      <div class="cm">
+        ${s.phone?`<span>📞 ${s.phone}</span>`:''}
+        <span>📋 ${cnt} รายการ</span>
+        ${s.sdate?`<span>📅 ${s.sdate}</span>`:''}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function oStaff(id){
+  eid.staff=id||null;
+  document.getElementById('ms-ttl').textContent=id?'แก้ไขพนักงาน':'เพิ่มพนักงาน';
+  const s=id?staff.find(x=>x.id===id):null;
+  document.getElementById('s-name').value =s?.name ||'';
+  document.getElementById('s-pos').value  =s?.pos  ||'';
+  document.getElementById('s-phone').value=s?.phone||'';
+  document.getElementById('s-sdate').value=s?.sdate||'';
+  document.getElementById('s-edate').value=s?.edate||'';
+  document.getElementById('s-note').value =s?.note ||'';
+  oM('m-staff');
+}
+
+async function saveStaff(){
+  const name=document.getElementById('s-name').value.trim();
+  if(!name){toast('กรุณาระบุชื่อพนักงาน');return;}
+  const ex=eid.staff?staff.find(x=>x.id===eid.staff):null;
+  const obj={...(ex||{}), id:ex?.id||gid(staff), name,
+    pos:   document.getElementById('s-pos').value,
+    phone: document.getElementById('s-phone').value,
+    sdate: document.getElementById('s-sdate').value,
+    edate: document.getElementById('s-edate').value,
+    note:  document.getElementById('s-note').value};
+  if(eid.staff){const i=staff.findIndex(x=>x.id===eid.staff);staff[i]=obj;}
+  else staff.push(obj);
+  LS.save('staff',staff);
+  sendGAS({type:'staff',...obj});
+  cM('m-staff'); rAll(); toast('บันทึกพนักงานแล้ว ✓');
+}
+
+function viewStaff(id){
+  const s=staff.find(x=>x.id===id); if(!s) return;
+  document.getElementById('det-body').innerHTML=`
+    <div style="font-size:17px;font-weight:700;margin-bottom:16px;">${s.name}</div>
+    <div class="ds">
+      <div class="dl">ข้อมูลพนักงาน</div>
+      <div class="dr"><span class="dk">ตำแหน่ง</span><span class="dv">${s.pos||'—'}</span></div>
+      ${s.phone?`<div class="dr"><span class="dk">โทรศัพท์</span><span class="dv">${s.phone}</span></div>`:''}
+      ${s.sdate?`<div class="dr"><span class="dk">วันเริ่มงาน</span><span class="dv">${s.sdate}</span></div>`:''}
+      ${s.edate?`<div class="dr"><span class="dk">วันลาออก</span><span class="dv" style="color:var(--red)">${s.edate}</span></div>`:''}
+      ${s.note?`<div class="dr"><span class="dk">หมายเหตุ</span><span class="dv">${s.note}</span></div>`:''}
+    </div>
+    <div class="brow">
+      <button class="btn btn-gh btn-sm" onclick="cM('m-det')">ปิด</button>
+      <button class="btn btn-gh btn-sm" onclick="cM('m-det');oStaff(${id})">✏️ แก้ไข</button>
+      <button class="btn btn-rd btn-sm" onclick="delR('staff',${id})">ลบ</button>
+    </div>`;
+  oM('m-det');
+}
+
+// ── CHECKOUT ──
+function setCF(f,el){
+  cfilt=f;
+  document.querySelectorAll('[data-cf]').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  rCo();
+}
+
+function rCo(){
+  const q=(document.getElementById('co-q')?.value||'').toLowerCase();
+  let list=cfilt==='all'?cos:cos.filter(c=>c.type===cfilt);
+  list=list.filter(c=>(c.toolName||'').toLowerCase().includes(q)||(c.p1name||'').toLowerCase().includes(q));
+  document.getElementById('co-sub').textContent=`— ${cos.length} รายการ`;
+  const el=document.getElementById('co-list');
+  if(!list.length){el.innerHTML='<div class="empty"><div class="ei">📋</div>ไม่พบรายการ</div>';return;}
+  el.innerHTML=list.map(c=>{
+    const isOut=c.type==='out';
+    return `<div class="card" onclick="viewCo(${c.id})">
+      <div class="ct">
+        <div>
+          <div class="cn">${c.toolName||'—'}</div>
+          <div class="cc">${isOut?'ผู้เบิก':'ผู้คืน'}: ${c.p1name||'—'}</div>
+        </div>
+        <span class="badge ${isOut?'b-out':'b-in'}">${isOut?'📤 เบิก':'📥 คืน'}</span>
+      </div>
+      <div class="cm">
+        <span>📦 ${c.qty||1} ชิ้น</span>
+        <span>🕐 ${c.date||''} ${c.time||''}</span>
+        ${c.p2name?`<span>${isOut?'ผู้จ่าย':'ผู้รับ'}: ${c.p2name}</span>`:''}
+      </div>
+      ${c.note?`<div style="font-size:12px;color:var(--txt2);margin-top:6px;">${c.note}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+function oCo(type){
+  coType=type; coPh=[];
+  const isOut=type==='out';
+  document.getElementById('mc-ttl').textContent   =isOut?'บันทึกการเบิก':'บันทึกการคืน';
+  document.getElementById('mc-badge').innerHTML   =`<span class="badge ${isOut?'b-out':'b-in'}">${isOut?'📤 เบิกออก':'📥 คืนเข้า'}</span>`;
+  document.getElementById('co-l1').textContent    =isOut?'ผู้เบิกเครื่องมือ *':'ผู้คืนเครื่องมือ *';
+  document.getElementById('co-l2').textContent    =isOut?'ผู้จ่ายเครื่องมือ':'ผู้รับเครื่องมือ';
+  document.getElementById('co-sbtn').textContent  =isOut?'💾 บันทึกการเบิก':'💾 บันทึกการคืน';
+  const n=nowDT();
+  document.getElementById('co-date').value=n.date;
+  document.getElementById('co-time').value=n.time;
+  document.getElementById('co-qty').value=1;
+  document.getElementById('co-note').value='';
+  // เฉพาะเครื่องมือที่ยังไม่ถูกเลิกใช้
+  const activeTools = tools.filter(t=>!isRetired(t));
+  document.getElementById('co-tool').innerHTML='<option value="">-- เลือกเครื่องมือ --</option>'+
+    activeTools.map(t=>{
+      const avail=(+t.qty||1)-getInUse(t);
+      return `<option value="${t.id}">${t.name} (รหัส ${t.code||'—'}) · ว่าง ${avail}</option>`;
+    }).join('');
+  const activeStaff=staff.filter(s=>!s.edate);
+  const sOpts='<option value="">-- เลือกพนักงาน --</option>'+
+    activeStaff.map(s=>`<option value="${s.id}">${s.name}${s.pos?' — '+s.pos:''}</option>`).join('');
+  document.getElementById('co-p1').innerHTML=sOpts;
+  document.getElementById('co-p2').innerHTML=sOpts;
+  rPhGrid('cop-grid',coPh,5,'cop-inp');
+  oM('m-co');
+}
+
+async function saveCo(){
+  const toolId=+document.getElementById('co-tool').value;
+  const p1id  =+document.getElementById('co-p1').value;
+  const qty   =+document.getElementById('co-qty').value||1;
+  if(!toolId){toast('กรุณาเลือกเครื่องมือ');return;}
+  if(!p1id)  {toast('กรุณาเลือกผู้เบิก/คืน');return;}
+  const tool=tools.find(x=>x.id===toolId)||{};
+  const p1  =staff.find(x=>x.id===p1id)||{};
+  const p2id=+document.getElementById('co-p2').value||0;
+  const p2  =p2id?staff.find(x=>x.id===p2id)||{}:{};
+  if(coType==='out'){
+    const avail=(+tool.qty||1)-getInUse(tool);
+    if(qty>avail){toast(`เครื่องมือว่างแค่ ${avail} ชิ้น`);return;}
+  }
+  // เก็บรูปเป็น base64 ใน localStorage
+  const photos=coPh.map(p=>p.b64||p.url||'').filter(Boolean);
+  const n=nowDT();
+  const obj={
+    id:gid(cos), type:coType, toolId, toolName:tool.name||'', toolCode:tool.code||'',
+    qty, p1id, p1name:p1.name||'', p2id, p2name:p2.name||'',
+    date:n.date, time:n.time, ts:n.ts,
+    note:document.getElementById('co-note').value,
+    photos
+  };
+  cos.unshift(obj);
+  LS.save('cos',cos);
+  sendGAS({type:'checkout', coType:coType, toolName:obj.toolName, toolCode:obj.toolCode,
+    qty, date:obj.date, time:obj.time, p1name:obj.p1name, p2name:obj.p2name,
+    note:obj.note, photoCount:photos.length});
+  cM('m-co'); rAll(); toast(`บันทึก${coType==='out'?'การเบิก':'การคืน'}แล้ว ✓`);
+}
+
+function viewCo(id){
+  const c=cos.find(x=>x.id===id); if(!c) return;
+  const isOut=c.type==='out';
+  document.getElementById('det-body').innerHTML=`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <div style="font-size:17px;font-weight:700;">${isOut?'📤 เบิกเครื่องมือ':'📥 คืนเครื่องมือ'}</div>
+      <span class="badge ${isOut?'b-out':'b-in'}">${isOut?'เบิก':'คืน'}</span>
+    </div>
+    <div class="ds">
+      <div class="dl">รายละเอียด</div>
+      <div class="dr"><span class="dk">เครื่องมือ</span><span class="dv">${c.toolName||'—'}</span></div>
+      <div class="dr"><span class="dk">รหัส</span><span class="dv" style="font-family:var(--mono)">${c.toolCode||'—'}</span></div>
+      <div class="dr"><span class="dk">จำนวน</span><span class="dv">${c.qty||1} ชิ้น</span></div>
+      <div class="dr"><span class="dk">วันที่ / เวลา</span><span class="dv">${c.date||'—'} ${c.time||''}</span></div>
+      <div class="dr"><span class="dk">${isOut?'ผู้เบิก':'ผู้คืน'}</span><span class="dv">${c.p1name||'—'}</span></div>
+      ${c.p2name?`<div class="dr"><span class="dk">${isOut?'ผู้จ่าย':'ผู้รับ'}</span><span class="dv">${c.p2name}</span></div>`:''}
+      ${c.note?`<div class="dr"><span class="dk">หมายเหตุ</span><span class="dv" style="text-align:right;max-width:55%">${c.note}</span></div>`:''}
+    </div>
+    ${c.photos?.length?`<div class="ds"><div class="dl">รูปถ่าย</div><div class="dphotos">${c.photos.map(u=>`<img src="${u}" onclick="viewImg(this.src)">`).join('')}</div></div>`:''}
+    <div class="brow">
+      <button class="btn btn-gh btn-sm" onclick="cM('m-det')">ปิด</button>
+      <button class="btn btn-rd btn-sm" onclick="delR('cos',${id})">ลบ</button>
+    </div>`;
+  oM('m-det');
+}
+
+function viewImg(src){
+  const w=window.open('','_blank');
+  w.document.write(`<html><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh;"><img src="${src}" style="max-width:100%;max-height:100vh;object-fit:contain;"></body></html>`);
+}
+
+// ── STOCK ──
+function rStock(){
+  const el=document.getElementById('stk-list');
+  const activeTools=tools.filter(t=>!isRetired(t));
+  if(!activeTools.length){el.innerHTML='<div class="empty"><div class="ei">📦</div>ยังไม่มีเครื่องมือ</div>';return;}
+  el.innerHTML=activeTools.map(t=>{
+    const inUse=getInUse(t), avail=(+t.qty||1)-inUse;
+    const pct=Math.max(0,avail/(+t.qty||1))*100;
+    const cls=pct<=0?'mt':pct<=33?'lo':'';
+    const col=avail<=0?'var(--red)':avail<=(+t.qty||1)*.3?'var(--org)':'var(--grn)';
+    return `<div class="card">
+      <div class="ct">
+        <div>
+          <div class="cn">${t.name}</div>
+          <div class="cc">${t.code||''}${t.brand?' · '+t.brand:''}</div>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:26px;font-weight:700;font-family:var(--mono);color:${col};line-height:1;">${avail}</div>
+          <div style="font-size:10px;color:var(--txt3);">จาก ${t.qty||1}</div>
+        </div>
+      </div>
+      <div class="sbar"><div class="sfill ${cls}" style="width:${pct}%"></div></div>
+      <div class="cm" style="margin-top:8px;">
+        <span style="color:var(--red)">📤 เบิกออก ${inUse}</span>
+        <span style="color:var(--grn)">📦 ว่าง ${avail}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── PHOTOS ──
+function rPhGrid(gid,arr,max,inpId){
+  const g=document.getElementById(gid); if(!g) return;
+  g.innerHTML=arr.map((p,i)=>`
+    <div class="pthumb">
+      <img src="${p.url||p.b64}">
+      <button class="pdel" onclick="rmPh(${i},'${gid}',${max},'${inpId}')">×</button>
+    </div>`).join('');
+  if(arr.length<max)
+    g.innerHTML+=`<label class="padd" for="${inpId}"><span>📷</span><small>ถ่าย</small></label>`;
+}
+
+function rmPh(i,gid,max,inpId){
+  const arr=gid.startsWith('tp')?tPh:coPh;
+  arr.splice(i,1);
+  rPhGrid(gid,arr,max,inpId);
+}
+
+function onPhoto(inp,gid,arr,max){
+  const file=inp.files[0]; if(!file) return;
+  if(arr.length>=max){toast(`ถ่ายได้ไม่เกิน ${max} รูป`);return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(1,900/img.width);
+      canvas.width=img.width*scale; canvas.height=img.height*scale;
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      const b64=canvas.toDataURL('image/jpeg',.75);
+      arr.push({b64,url:b64});
+      rPhGrid(gid,arr,max,inp.id);
+    };
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+  inp.value='';
+}
+
+// ── DELETE ──
+function delR(col,id){
+  if(!confirm('ยืนยันการลบ?')) return;
+  if(col==='tools')  tools=tools.filter(x=>x.id!==id);
+  if(col==='staff')  staff=staff.filter(x=>x.id!==id);
+  if(col==='cos')    cos=cos.filter(x=>x.id!==id);
+  LS.save({tools:'tools',staff:'staff',cos:'cos'}[col],
+    {tools,staff,cos}[col]);
+  cM('m-det'); rAll();
+}
+
+// ── MODAL ──
+function oM(id){ document.getElementById(id).classList.add('on'); document.body.style.overflow='hidden'; }
+function cM(id){ document.getElementById(id).classList.remove('on'); document.body.style.overflow=''; }
+document.querySelectorAll('.ov').forEach(ov=>ov.addEventListener('click',function(e){ if(e.target===this) cM(this.id); }));
+
+// ── TOAST ──
+let _tt;
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(_tt); _tt=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ── START ──
+loadAll();
+</script>
+</body>
+</html>
